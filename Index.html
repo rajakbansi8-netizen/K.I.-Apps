@@ -1,1 +1,440 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.I. Apps — Knowledge Intelligence</title>
+<meta name="description" content="Explore world history, countries, historical events and knowledge with K.I. Apps AI.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: #f5f7ff;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #20283a;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo span {
+  color: #6c8cff;
+}
+
+nav a {
+  color: #b9c4dc;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 50px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid #35446b;
+  background: #131d35;
+  color: #91aaff;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 65px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #7895ff;
+}
+
+.hero p {
+  color: #aab5cd;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: auto;
+}
+
+.search-box {
+  max-width: 750px;
+  margin: 35px auto 0;
+  background: #111a2c;
+  border: 1px solid #2b3853;
+  border-radius: 18px;
+  padding: 15px;
+  text-align: left;
+}
+
+.search-box textarea {
+  width: 100%;
+  min-height: 90px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: vertical;
+  color: white;
+  font-size: 16px;
+  padding: 10px;
+  font-family: inherit;
+}
+
+.search-box textarea::placeholder {
+  color: #7f8ba5;
+}
+
+.search-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.search-bottom small {
+  color: #7f8ba5;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+
+.ask-btn {
+  background: #718cff;
+  color: #081020;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.ask-btn:hover {
+  background: #91a5ff;
+}
+
+.examples {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.example {
+  background: #111a2c;
+  border: 1px solid #29344b;
+  color: #c5cee2;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 13px;
+}
+
+.example:hover {
+  border-color: #718cff;
+  color: white;
+}
+
+.answer {
+  display: none;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 25px;
+  background: #111a2c;
+  border: 1px solid #29344b;
+  border-radius: 15px;
+  text-align: left;
+}
+
+.answer h3 {
+  color: #91aaff;
+  margin-bottom: 12px;
+}
+
+.answer p {
+  color: #c5cee2;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+section {
+  padding: 55px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  text-align: center;
+  color: #9ba8c2;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.card {
+  background: #111a2c;
+  border: 1px solid #26334b;
+  padding: 25px;
+  border-radius: 16px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #718cff;
+}
+
+.card .icon {
+  font-size: 32px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: #9ba8c2;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.card button {
+  margin-top: 20px;
+  background: #202d48;
+  color: #b9c8ff;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #20283a;
+  color: #7f8ba5;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 5%;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 60px;
+  }
+
+  section {
+    padding: 40px 5%;
+  }
+
+  .search-bottom {
+    align-items: flex-end;
+  }
+
+  .ask-btn {
+    padding: 12px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">K.I. <span>Apps</span></div>
+  <nav>
+    <a href="#explore">Explore</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="tag">✦ Knowledge Intelligence</div>
+
+  <h1>Discover the <span>World</span><br>Through Knowledge</h1>
+
+  <p>
+    Explore history, discover countries, understand the past
+    and learn something new about the world every day.
+  </p>
+
+  <div class="search-box">
+    <textarea id="question"
+      placeholder="Ask anything... e.g. What happened in India in 1600?"></textarea>
+
+    <div class="search-bottom">
+      <small>✦ Your knowledge journey starts here</small>
+      <button class="ask-btn" onclick="askAI()">Ask AI →</button>
+    </div>
+  </div>
+
+  <div class="examples">
+    <button class="example" onclick="setQuestion('What happened in India in 1600?')">
+      📜 India in 1600
+    </button>
+
+    <button class="example" onclick="setQuestion('Tell me the history of India')">
+      🇮🇳 Indian History
+    </button>
+
+    <button class="example" onclick="setQuestion('What happened today in history?')">
+      📅 Today in History
+    </button>
+  </div>
+
+  <div class="answer" id="answer">
+    <h3>✦ K.I. Apps</h3>
+    <p id="answerText"></p>
+  </div>
+</div>
+
+<section id="explore">
+  <h2 class="section-title">Explore Knowledge</h2>
+  <p class="section-desc">
+    Discover the stories that shaped our world.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">📜</div>
+      <h3>World History</h3>
+      <p>Explore ancient civilizations, empires, wars and important events from every century.</p>
+      <button onclick="setQuestion('Tell me the history of the world')">
+        Explore History →
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3>Countries</h3>
+      <p>Discover countries, their capitals, culture, geography and historical background.</p>
+      <button onclick="setQuestion('Tell me about all countries of the world')">
+        Discover Countries →
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🗓️</div>
+      <h3>Today in History</h3>
+      <p>Learn about important events that happened on this day in history.</p>
+      <button onclick="setQuestion('What happened today in history?')">
+        Discover Today →
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>Ask Anything</h3>
+      <p>Ask questions about science, history, geography and general knowledge.</p>
+      <button onclick="document.getElementById('question').focus()">
+        Ask a Question →
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">Knowledge for Everyone</h2>
+  <p class="section-desc">
+    K.I. Apps is a knowledge platform designed to make learning
+    about history and the world simple and accessible.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <strong>K.I. Apps — Knowledge Intelligence</strong><br>
+  Explore the past. Understand the present. Discover the future.<br>
+  © 2026 K.I. Apps
+</footer>
+
+<script>
+function setQuestion(text) {
+  document.getElementById("question").value = text;
+  document.getElementById("question").focus();
+}
+
+function askAI() {
+  const question = document.getElementById("question").value.trim();
+
+  if (!question) {
+    alert("Please enter your question first!");
+    return;
+  }
+
+  const answer = document.getElementById("answer");
+  const answerText = document.getElementById("answerText");
+
+  answer.style.display = "block";
+
+  answerText.textContent =
+    "Your question: " + question +
+    "\n\nK.I. Apps AI is being prepared! The website design is ready. " +
+    "Next, we will connect the AI engine so it can answer your questions " +
+    "about history, countries and world events.";
+
+  answer.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+document.getElementById("question").addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    askAI();
+  }
+});
+</script>
+
+</body>
+</html>
+
